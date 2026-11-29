@@ -5,7 +5,7 @@ CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
 COMMENT=	Multi-protocol e-mail migration proxy for Stalwart
-WWW=		https://stalw.art/docs/migration/proxy/
+WWW=		https://stalw.art/docs/cluster/proxy/
 
 LICENSE=		AGPLv3 SELv2
 LICENSE_COMB=		dual

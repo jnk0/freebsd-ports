@@ -4,7 +4,7 @@ DISTVERSION=	2.0.0
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Multi-protocol e-mail migration proxy for Stalwart
+COMMENT=	Multi-protocol e-mail proxy for Stalwart
 WWW=		https://stalw.art/docs/cluster/proxy/
 
 LICENSE=		AGPLv3 SELv2

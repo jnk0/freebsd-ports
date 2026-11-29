@@ -1,4 +1,4 @@
-Stalwart Proxy is a multi-protocol e-mail migration proxy. It sits in
+Stalwart Proxy is a multi-protocol e-mail proxy. It sits in
 front of one or more mail backends and decides, per account, which
 backend a connection belongs to. It terminates IMAP, POP3, ManageSieve,
 SMTP submission, SMTP/LMTP and HTTP (JMAP) sessions, identifies the

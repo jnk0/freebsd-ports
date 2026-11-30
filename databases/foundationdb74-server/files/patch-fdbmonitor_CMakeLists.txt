@@ -1,0 +1,11 @@
+--- fdbmonitor/CMakeLists.txt.orig	2026-09-24 20:17:14 UTC
++++ fdbmonitor/CMakeLists.txt
+@@ -70,6 +70,6 @@ endif()
+ add_custom_target(generate_profile
+   COMMAND ${CMAKE_BINARY_DIR}/contrib/generate_profile.sh ${CMAKE_BINARY_DIR})
+ 
+-add_dependencies(generate_profile fdbmonitor fdbserver mako fdbcli)
++add_dependencies(generate_profile fdbmonitor fdbserver fdbcli)
+ 
+ add_test(NAME fdbmonitor_tests COMMAND fdbmonitor_tests)
+\ No newline at end of file

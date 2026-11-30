@@ -1,0 +1,8 @@
+--- fdbrpc/CMakeLists.txt.orig	2026-09-24 20:17:14 UTC
++++ fdbrpc/CMakeLists.txt
+@@ -100,5 +100,3 @@ if(WIN32)
+   add_dependencies(fdbrpc_sampling_actors fdbrpc_actors)
+   add_dependencies(tokensign_actors fdbrpc_actors)
+ endif()
+-
+-add_subdirectory(tests)

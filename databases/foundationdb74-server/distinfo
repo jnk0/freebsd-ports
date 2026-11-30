@@ -1,0 +1,5 @@
+TIMESTAMP = 1796058742
+SHA256 (boost_1_86_0.tar.gz) = 2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f
+SIZE (boost_1_86_0.tar.gz) = 148772373
+SHA256 (apple-foundationdb-7.4.8_GH0.tar.gz) = b870ce9ad854bd69127f44a992bc33024f3e859dd033de544e2b3c2341a13b8e
+SIZE (apple-foundationdb-7.4.8_GH0.tar.gz) = 13421734

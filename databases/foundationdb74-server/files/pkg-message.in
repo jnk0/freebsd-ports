@@ -1,0 +1,24 @@
+[
+{ type: install
+  message: <<EOM
+FoundationDB needs a cluster file before the server can start. For a
+single-node cluster listening on localhost, create one with:
+
+  echo "local:`openssl rand -hex 8`@127.0.0.1:4500" > %%ETCDIR%%/fdb.cluster
+  chown %%FOUNDATIONDB_USER%%:%%FOUNDATIONDB_GROUP%% %%ETCDIR%%/fdb.cluster
+  chmod 664 %%ETCDIR%%/fdb.cluster
+
+Review %%ETCDIR%%/foundationdb.conf, then start the server:
+
+  sysrc foundationdb_enable=YES
+  service foundationdb start
+
+A new cluster has no database yet. Create one with:
+
+  fdbcli --exec "configure new single ssd"
+
+The RocksDB-based storage engines (ssd-rocksdb-v1, ssd-sharded-rocksdb)
+are not available in this build.
+EOM
+}
+]

@@ -77,6 +77,8 @@
     SUBDIR += foundationdb71-server
     SUBDIR += foundationdb73-client
     SUBDIR += foundationdb73-server
+    SUBDIR += foundationdb74-client
+    SUBDIR += foundationdb74-server
     SUBDIR += frece
     SUBDIR += freetds
     SUBDIR += freetds-devel

@@ -1,0 +1,13 @@
+--- CMakeLists.txt.orig	2026-09-24 20:17:14 UTC
++++ CMakeLists.txt
+@@ -230,10 +230,6 @@ else()
+ endif()
+ add_subdirectory(fdbbackup)
+ add_subdirectory(metacluster)
+-add_subdirectory(tests)
+-if (NOT FOUNDATIONDB_CROSS_COMPILING) # FIXME(swift): make this work when x-compiling.
+-  add_subdirectory(flowbench EXCLUDE_FROM_ALL)
+-endif()
+ if(WITH_PYTHON AND WITH_C_BINDING)
+   if (NOT FOUNDATIONDB_CROSS_COMPILING) # FIXME(swift): make this work when x-compiling.
+     add_subdirectory(bindings)

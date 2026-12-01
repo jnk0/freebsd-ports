@@ -1,6 +1,6 @@
 PORTNAME=	openbao
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.6.6
+DISTVERSION=	2.7.3
 CATEGORIES=	security
 MASTER_SITES+=	https://raw.githubusercontent.com/${PORTNAME}/${PORTNAME}/${DISTVERSIONFULL}/
 DISTFILES=	go.mod \
@@ -8,7 +8,7 @@ DISTFILES=	go.mod \
 		api/auth/kubernetes/go.mod \
 		api/auth/userpass/go.mod \
 		api/go.mod \
-		helper/stubbolt/go.mod \
+		internal/helper/stubbolt/go.mod \
 		sdk/go.mod
 
 MAINTAINER=	jake@metalrip.com
@@ -22,12 +22,12 @@ USES=		cpe go:modules
 USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
 
-GO_MODULE=	github.com/${PORTNAME}/${PORTNAME}
+GO_MODULE=	github.com/${PORTNAME}/${PORTNAME}/v2
 GO_TARGET=	:${BIN_NAME}
 GO_BUILDFLAGS=	-ldflags="-s \
-		-X ${GO_MODULE}/version.GitCommit=${GITID} \
-		-X ${GO_MODULE}/version.BuildDate=${SOURCE_DATE_EPOCH} \
-		-X ${GO_MODULE}/version.fullVersion=${DISTVERSION}"
+		-X ${GO_MODULE}/internal/version.GitCommit=${GITID} \
+		-X ${GO_MODULE}/internal/version.BuildDate=${SOURCE_DATE_EPOCH} \
+		-X ${GO_MODULE}/internal/version.fullVersion=${DISTVERSION}"
 
 SUB_FILES=	pkg-message
 SUB_LIST=	USER=${USERS} GROUP=${GROUPS}
@@ -37,7 +37,7 @@ GROUPS=		${PORTNAME}
 PLIST_FILES=	bin/${BIN_NAME}
 
 BIN_NAME=		bao
-GITID=			f8b155203a250347dc0866a3b615d44dbfec111f
+GITID=			0439ef5812538733afb277b4445a54706edc1db7
 SOURCE_DATE_EPOCH=	${TIMEEPOCHNOW:gmtime}
 TIMEEPOCHNOW=		%Y-%m-%dT%H:%M:%SZ
 

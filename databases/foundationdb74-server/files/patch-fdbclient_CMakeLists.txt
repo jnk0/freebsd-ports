@@ -1,0 +1,12 @@
+--- fdbclient/CMakeLists.txt.orig	2026-09-24 20:17:14 UTC
++++ fdbclient/CMakeLists.txt
+@@ -95,9 +95,7 @@ target_link_libraries(s3client PRIVATE
+     md5
+     libb64
+     stacktrace
+-    fmt
+     crc32
+-    eio
+     rapidxml
+     boost_target
+     boost_target_program_options

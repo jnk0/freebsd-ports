@@ -9,7 +9,7 @@ MAINTAINER=	jsi@jules.de
 COMMENT?=	Distributed transactional key-value store (server)
 WWW=		https://www.foundationdb.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	aarch64 amd64

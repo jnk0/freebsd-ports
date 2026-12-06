@@ -1,8 +1,7 @@
 PORTNAME=		hitch
-PORTVERSION=		1.8.0
-PORTREVISION=		1
+PORTVERSION=		1.8.1
 CATEGORIES=		security
-MASTER_SITES=		http://hitch-tls.org/source/ \
+MASTER_SITES=		https://www.hitch-tls.org/source/ \
 			ZI
 
 MAINTAINER=		zi@FreeBSD.org

@@ -1,5 +1,6 @@
 PORTNAME=		hitch
 PORTVERSION=		1.8.1
+PORTREVISION=		1
 CATEGORIES=		security
 MASTER_SITES=		https://www.hitch-tls.org/source/ \
 			ZI

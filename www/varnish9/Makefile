@@ -36,21 +36,11 @@ TEST_TARGET=	check
 
 CONFLICTS_INSTALL=	varnish7 vinyl09
 
-.if defined(NO_INET6) || defined(WITHOUT_INET6)
-BAD_TESTS=	r00832
-EXTRA_PATCHES=	${FILESDIR}/no-inet6.patch
-.endif
-
 SUB_FILES=	pkg-message
 
 USERS=		varnish varnishlog
 GROUPS=		varnish
 
 OPTIONS_DEFINE=	DOCS
-
-post-patch:
-.if defined(BAD_TESTS)
-	${RM} ${BAD_TESTS:C|.+|${WRKSRC}/bin/vinyltest/tests/\0.vtc|}
-.endif
 
 .include <bsd.port.mk>

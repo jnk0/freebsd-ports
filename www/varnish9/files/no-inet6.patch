@@ -1,0 +1,10 @@
+--- bin/vinyltest/tests/c00005.vtc.orig	2026-09-21 23:11:31 UTC
++++ bin/vinyltest/tests/c00005.vtc
+@@ -60,7 +60,6 @@
+ 	acl acl1 {
+ 		! "${localhost}";
+ 		"0.0.0.0" / 0;
+-		"::" / 0;
+ 	}
+ 
+ 	sub vcl_recv {

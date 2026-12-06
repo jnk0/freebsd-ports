@@ -1,0 +1,30 @@
+[
+{ type: install
+  message: <<EOM
+QUICK-START GUIDE
+
+It's two in the morning and someone posted a link to your website on Hacker
+News.  Don't panic, it takes only a minute to set up Varnish in front of your
+web server:
+
+1) Install Varnish
+2) Reconfigure your web server to listen on localhost:8080
+3) sysrc varnishd_enable=YES
+4) service varnishd start
+
+To terminate TLS in varnishd, pass a TLS configuration file, e.g.
+
+  # sysrc varnishd_extra_flags="-A %%PREFIX%%/etc/varnish/tls.cfg"
+
+see https://www.varnish.org/docs/tutorials/tls/. TLS connections to
+backends are set up in VCL with the .ssl attributes of a backend, see
+vcl-backend(7).
+
+When moving from www/varnish7, read the upgrade notes:
+
+  https://www.varnish.org/docs/whats-new/upgrading-8.0/
+  https://www.varnish.org/docs/whats-new/upgrading-9.0/
+  https://www.varnish.org/docs/whats-new/upgrading-9.1/
+EOM
+}
+]

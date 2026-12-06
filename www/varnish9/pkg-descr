@@ -1,0 +1,21 @@
+Varnish Cache is a web application accelerator, also known as a caching
+HTTP reverse proxy. You install it in front of any server that speaks
+HTTP and configure it to cache the contents. Caching policy is written
+in VCL, a configuration language that is compiled to native code.
+
+The open source project formerly called Varnish Cache was renamed to
+Vinyl Cache with its 9.0 release in March 2026 and continues under that
+name with the same maintainers (www/vinyl09). This port is the Varnish
+Cache of Varnish Software, a downstream distribution of Vinyl Cache
+that keeps the old name. On top of Vinyl Cache it adds:
+
+- TLS termination in varnishd, without a separate TLS proxy, with
+  certificates that can be changed at run time
+- TLS connections to backends, configured in VCL
+- structured JSON logs with varnishlog-json
+- long-term support releases
+
+Programs, libraries and VMOD interfaces keep their Varnish names
+(varnishd, libvarnishapi). If you do not need the features above,
+consider Vinyl Cache instead, the continuation of the original Varnish
+Cache open source project.

@@ -19,31 +19,32 @@ USES=		cpe libedit libtool localbase ncurses pathfix \
 		pkgconfig python:build shebangfix ssl
 CPE_VENDOR=	varnish_cache_project
 CPE_PRODUCT=	varnish_cache
-GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-SHEBANG_FILES=	lib/libvcc/*.py lib/libvsc/*.py
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	varnishd varnishlog varnishncsa
 
-CONFLICTS_INSTALL=	varnish7 vinyl09
+SHEBANG_FILES=	lib/libvcc/*.py lib/libvsc/*.py
 
-SUB_FILES=	pkg-message
-
-USERS=		varnish varnishlog
-GROUPS=		varnish
-
-INSTALL_TARGET=	install-strip
-TEST_TARGET=	check
-TEST_ARGS=	TESTS_PARALLELISM=1
-
+GNU_CONFIGURE=	yes
+GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 CONFIGURE_ARGS=	--localstatedir=${PREFIX}
 # Needed for clang 15 (#268814)
 CONFIGURE_ENV+=	ax_cv_check_cflags___Werror=no
+
+INSTALL_TARGET=	install-strip
+TEST_ARGS=	TESTS_PARALLELISM=1
+TEST_TARGET=	check
+
+CONFLICTS_INSTALL=	varnish7 vinyl09
 
 .if defined(NO_INET6) || defined(WITHOUT_INET6)
 BAD_TESTS=	r00832
 EXTRA_PATCHES=	${FILESDIR}/no-inet6.patch
 .endif
+
+SUB_FILES=	pkg-message
+
+USERS=		varnish varnishlog
+GROUPS=		varnish
 
 OPTIONS_DEFINE=	DOCS
 

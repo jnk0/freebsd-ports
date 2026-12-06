@@ -28,6 +28,11 @@
 # varnishd_config - name of the varnishd config file.
 #	default: unset.
 #
+# varnishd_tls_config - TLS configuration file, passed with -A to
+#	terminate TLS in varnishd, see varnishd(1). "reload" also rereads
+#	the certificates.
+#	default: unset.
+#
 # varnishd_hash - hash algorithm
 #       default: "critbit"
 #
@@ -40,6 +45,7 @@
 # varnishd_flags - complete command line arguments.
 #	default if varnishd_config is unset: "-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} -a ${varnishd_listen} -T ${varnishd_admin} -b ${varnishd_backend} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"
 #	default if varnishd_config is set: "-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} -a ${varnishd_listen} -T ${varnishd_admin} -f ${varnishd_config} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"
+#	-A ${varnishd_tls_config} is added if varnishd_tls_config is set.
 #
 # See varnishd(1) for a detailed overview of command-line options.
 #
@@ -68,6 +74,13 @@ restart_precmd="varnishd_checkconfig"
 start_precmd="varnishd_precmd"
 extra_commands="status reload configtest"
 
+# varnishd -C binds the listen sockets of -A, which fails while varnishd
+# runs, so the configuration check gets the flags without it
+_varnishd_check_flags="${varnishd_extra_flags}"
+if [ -n "${varnishd_tls_config}" ]; then
+	varnishd_extra_flags="-A ${varnishd_tls_config} ${varnishd_extra_flags}"
+fi
+
 if [ -n "${varnishd_config}" ] ; then
 	: ${varnishd_flags:="-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} -a ${varnishd_listen} -T ${varnishd_admin} -f ${varnishd_config} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"}
 else
@@ -80,7 +93,7 @@ varnishd_checkconfig()
 		echo "${name}: nothing to check, no configuration file defined, builtin VCL used"
 	else
 		echo "Performing sanity check on ${name} configuration:"
-		if eval ${command} -s ${varnishd_storage} ${varnishd_extra_flags} -C -f "${varnishd_config}" 2> /dev/null ; then
+		if eval ${command} -s ${varnishd_storage} ${_varnishd_check_flags} -C -f "${varnishd_config}" 2> /dev/null ; then
 			echo "${name}: the configuration file ${varnishd_config} syntax is ok"
 		else
 			err 1 "${name}: the configuration file ${varnishd_config} syntax is NOT ok"
@@ -89,27 +102,45 @@ varnishd_checkconfig()
 }
 
 # Adapted from work done by Ingvar Hagelund <ingvar@redpill-linpro.com> (see redhat/varnish_reload_vcl)
+varnishd_reload_vcl()
+{
+	local _current_config_name _new_config_name
+
+	_new_config_name="reloaded_$(date +%Y%m%d%H%M%S)"
+	_current_config_name=$(${_varnishadm_cmd} vcl.list | awk ' /^active/ { print $3 } ')
+	if ! eval ${_varnishadm_cmd} vcl.load ${_new_config_name} ${varnishd_config} > /dev/null; then
+		err 1 "${name}: vcl.load failed, you're still using previous rules (${_current_config_name})"
+	fi
+	if eval ${_varnishadm_cmd} vcl.use ${_new_config_name} > /dev/null; then
+		echo "VCL file \"${varnishd_config}\" has been successfully loaded as \"${_new_config_name}\""
+		echo "To remove previous loaded configurations, you should run \"${_varnishadm_cmd} vcl.discard <configname>\" by yourself"
+	else
+		err 1 "${name}: vcl.use failed, you're still using previous rules (${_current_config_name})"
+	fi
+}
+
 varnishd_reload()
 {
-	local _current_config_name _new_config_name _varnishadm_cmd
+	local _varnishadm_cmd
 
-	if [ -z "${varnishd_config}" ]; then
+	if [ -z "${varnishd_config}" -a -z "${varnishd_tls_config}" ]; then
 		echo "${name}: nothing to reload, no configuration file defined, builtin VCL used"
-	else
-		_new_config_name="reloaded_$(date +%Y%m%d%H%M%S)"
-		_varnishadm_cmd="%%PREFIX%%/bin/varnishadm ${varnish_cli_flags}"
-		if ! eval ${_varnishadm_cmd} vcl.list > /dev/null; then
-			err 1 "${name}: can't connect to varnishadm"
-		fi
-		_current_config_name=$(${_varnishadm_cmd} vcl.list | awk ' /^active/ { print $3 } ')
-		if ! eval ${_varnishadm_cmd} vcl.load ${_new_config_name} ${varnishd_config} > /dev/null; then
-			err 1 "${name}: vcl.load failed, you're still using previous rules (${_current_config_name})"
-		fi
-		if eval ${_varnishadm_cmd} vcl.use ${_new_config_name} > /dev/null; then
-			echo "VCL file \"${varnishd_config}\" has been successfully loaded as \"${_new_config_name}\""
-			echo "To remove previous loaded configurations, you should run \"${_varnishadm_cmd} vcl.discard <configname>\" by yourself"
+		return 0
+	fi
+
+	_varnishadm_cmd="%%PREFIX%%/bin/varnishadm ${varnish_cli_flags}"
+	if ! eval ${_varnishadm_cmd} vcl.list > /dev/null; then
+		err 1 "${name}: can't connect to varnishadm"
+	fi
+
+	if [ -n "${varnishd_config}" ]; then
+		varnishd_reload_vcl
+	fi
+	if [ -n "${varnishd_tls_config}" ]; then
+		if eval ${_varnishadm_cmd} tls.cert.reload > /dev/null; then
+			echo "${name}: TLS certificates reloaded"
 		else
-			err 1 "${name}: vcl.use failed, you're still using previous rules (${_current_config_name})"
+			err 1 "${name}: tls.cert.reload failed, the previous certificates stay in use"
 		fi
 	fi
 
@@ -118,6 +149,9 @@ varnishd_reload()
 
 varnishd_precmd()
 {
+	if [ -n "${varnishd_tls_config}" -a ! -r "${varnishd_tls_config}" ]; then
+		err 1 "${name}: cannot read TLS configuration ${varnishd_tls_config}"
+	fi
 	# Check config before starting
 	varnishd_checkconfig
 }

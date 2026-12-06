@@ -12,13 +12,16 @@ web server:
 3) sysrc varnishd_enable=YES
 4) service varnishd start
 
-To terminate TLS in varnishd, pass a TLS configuration file, e.g.
+To terminate TLS in varnishd, write a TLS configuration file, see
+https://www.varnish.org/docs/tutorials/tls/, and set
 
-  # sysrc varnishd_extra_flags="-A %%PREFIX%%/etc/varnish/tls.cfg"
+  # sysrc varnishd_tls_config=%%PREFIX%%/etc/varnish/tls.cfg
 
-see https://www.varnish.org/docs/tutorials/tls/. TLS connections to
-backends are set up in VCL with the .ssl attributes of a backend, see
-vcl-backend(7).
+"service varnishd reload" rereads the certificates, e.g. after they
+were renewed.
+
+TLS connections to backends are set up in VCL with the .ssl attributes
+of a backend, see vcl-backend(7).
 
 When moving from www/varnish7, read the upgrade notes:
 

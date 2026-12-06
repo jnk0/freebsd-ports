@@ -2812,6 +2812,7 @@
     SUBDIR += varnish-libvmod-redis
     SUBDIR += varnish-modules
     SUBDIR += varnish7
+    SUBDIR += varnish9
     SUBDIR += varnish_exporter
     SUBDIR += vaultwarden-web_vault
     SUBDIR += vdradmin-am

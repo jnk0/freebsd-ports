@@ -15,7 +15,11 @@
 #	default: "/var/run/varnishd.pid"
 #
 # varnishd_listen - address and port at which varnishd will listen for
-#	client requests.
+#	client requests. Several listen addresses can be given, separated
+#	by spaces, each is passed with -a. Give additional listen
+#	addresses here rather than in varnishd_extra_flags: the configuration
+#	check run by configtest and restart (varnishd -C) would open their
+#	sockets too and fail while varnishd runs.
 #	default: ":80"
 #
 # varnishd_admin - address and port at which varnishd will listen for
@@ -74,6 +78,13 @@ restart_precmd="varnishd_checkconfig"
 start_precmd="varnishd_precmd"
 extra_commands="status reload configtest"
 
+_varnishd_listen_flags=""
+set -f	# addresses like [::1]:80 are no glob patterns
+for _l in ${varnishd_listen}; do
+	_varnishd_listen_flags="${_varnishd_listen_flags} -a ${_l}"
+done
+set +f
+
 # varnishd -C binds the listen sockets of -A, which fails while varnishd
 # runs, so the configuration check gets the flags without it
 _varnishd_check_flags="${varnishd_extra_flags}"
@@ -82,9 +93,9 @@ if [ -n "${varnishd_tls_config}" ]; then
 fi
 
 if [ -n "${varnishd_config}" ] ; then
-	: ${varnishd_flags:="-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} -a ${varnishd_listen} -T ${varnishd_admin} -f ${varnishd_config} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"}
+	: ${varnishd_flags:="-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} ${_varnishd_listen_flags} -T ${varnishd_admin} -f ${varnishd_config} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"}
 else
-	: ${varnishd_flags:="-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} -a ${varnishd_listen} -T ${varnishd_admin} -b ${varnishd_backend} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"}
+	: ${varnishd_flags:="-j unix,user=${varnishd_jailuser} -P ${varnishd_pidfile} ${_varnishd_listen_flags} -T ${varnishd_admin} -b ${varnishd_backend} -s ${varnishd_storage} -h ${varnishd_hash} ${varnishd_extra_flags}"}
 fi
 
 varnishd_checkconfig()

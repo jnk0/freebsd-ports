@@ -1,4 +1,6 @@
 bin/google_authorized_keys
+bin/google_authorized_keys_sk
+bin/google_authorized_principals
 bin/google_oslogin_control
 bin/google_oslogin_nss_cache
 lib/libnss_cache_oslogin-%%DISTVERSION%%.so

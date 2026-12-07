@@ -1,3 +1,5 @@
-TIMESTAMP = 1571819820
-SHA256 (GoogleCloudPlatform-guest-oslogin-20191018.00-5a710bb_GH0.tar.gz) = e2416461d61b1f4a81cf13a883ea2922271d09882c951eec61c1d3ca398c927e
-SIZE (GoogleCloudPlatform-guest-oslogin-20191018.00-5a710bb_GH0.tar.gz) = 36556
+TIMESTAMP = 1796673661
+SHA256 (GoogleCloudPlatform-guest-oslogin-20261204.00_GH0.tar.gz) = 5e90cf2e241659e27770f8af4499bdaca4d115b6362532cd366d8e8010270e3c
+SIZE (GoogleCloudPlatform-guest-oslogin-20261204.00_GH0.tar.gz) = 80598
+SHA256 (GoogleCloudPlatform-guest-oslogin-5a710bb_GH0.tar.gz) = e2416461d61b1f4a81cf13a883ea2922271d09882c951eec61c1d3ca398c927e
+SIZE (GoogleCloudPlatform-guest-oslogin-5a710bb_GH0.tar.gz) = 36556

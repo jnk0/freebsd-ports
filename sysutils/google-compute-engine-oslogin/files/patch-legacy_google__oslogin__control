@@ -1,5 +1,5 @@
---- google_oslogin_control.orig	2019-10-18 20:10:43 UTC
-+++ google_oslogin_control
+--- legacy/google_oslogin_control.orig	2019-10-18 20:10:43 UTC
++++ legacy/google_oslogin_control
 @@ -39,7 +39,8 @@ modify_nsswitch_conf() {
  
    if ! grep -q '^passwd:.*oslogin' "$nss_config"; then

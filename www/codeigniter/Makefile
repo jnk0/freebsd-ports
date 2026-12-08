@@ -10,6 +10,9 @@ WWW=		https://codeigniter.com/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/license.txt
 
+DEPRECATED=	Abandoned upstream, last release in 2022; use CodeIgniter 4 via Composer instead
+EXPIRATION_DATE=	2027-03-31
+
 USES=		cpe php:web
 USE_PHP=	mcrypt session
 IGNORE_WITH_PHP=	86

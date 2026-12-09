@@ -1,5 +1,6 @@
 PORTNAME=	mantis
 PORTVERSION=	2.29.0
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	databases www
 MASTER_SITES=	SF/mantisbt/mantis-stable/${PORTVERSION}
@@ -56,13 +57,13 @@ TASKODROME_DESC=	Interactive scrum board
 TIMETRACKING_DESC=	Time Tracking
 
 ACTIVITY_GH_TUPLE=		mantisbt-plugins:Activity:2b1e3da2243613ebd13878501cfdcd9422cf4d4b:activity/plugins/Activity
-ANNOUNCE_GH_TUPLE=		mantisbt-plugins:Announce:v2.4.3:announce/plugins/Announce
+ANNOUNCE_GH_TUPLE=		mantisbt-plugins:Announce:v2.4.6:announce/plugins/Announce
 COLORIZED_GH_TUPLE=		mantisbt-plugins:MantisBT-Colorized:f43dc4cc36e8851f8df1797116f904ccf5f1689d:colorized/css/themes/colorized
-CUSTOMREPORTER_GH_TUPLE=	mantisbt-plugins:CustomReporter:v2.0.0:customreporter/plugins/CustomReporter
-EMAILREP_GH_TUPLE=		mantisbt-plugins:EmailReporting:EmailReporting_0.10.1:emailrep/plugins/EmailReporting
+CUSTOMREPORTER_GH_TUPLE=	mantisbt-plugins:CustomReporter:8d6ea98afea950b25477be9e95f79c09f1f33a94:customreporter/plugins/CustomReporter
+EMAILREP_GH_TUPLE=		mantisbt-plugins:EmailReporting:EmailReporting_0.11.0:emailrep/plugins/EmailReporting
 EVENTLOG_GH_TUPLE=		mantisbt-plugins:EventLog:2ed9ec2d72c1ae2d83eb0debff9aa248bb829be4:eventlog/plugins/EventLog
-FLTBUGLST_GH_TUPLE=		mantisbt-plugins:FilterBugList:v2.1.0:fltbuglist/plugins/FilterBugList
-GAUGE_GH_TUPLE=			mantisbt-plugins:GaugeSupport:9bd7e7dd1f496d28ee7ad2d831db3a276f996054:gauge/plugins/GaugeSupport
+FLTBUGLST_GH_TUPLE=		mantisbt-plugins:FilterBugList:v2.1.1:fltbuglist/plugins/FilterBugList
+GAUGE_GH_TUPLE=			mantisbt-plugins:GaugeSupport:v2.6.2:gauge/plugins/GaugeSupport
 JQUERYCHOSEN_GH_TUPLE=		mantisbt-plugins:JqueryChosen:dc305e987ea3693bb92d22545ba23f3fc44d04c3:jquerychosen
 JQUERYUI_GH_TUPLE=		mantisbt-plugins:jQuery-UI:ca77afa51166658b469dd11bfff7713485935bda:jqueryui
 LIGHTBOX_GH_TUPLE=		mantisbt-plugins:Lightbox:f8220ba689378054ca433f718d909dc41a803def:lightbox/plugins/Lightbox
@@ -71,9 +72,9 @@ PGSQL_USE=			PHP=pgsql
 PIWIK_GH_TUPLE=			mantisbt-plugins:piwik:a2dba46836bdc07a80b8040e889ba0606f97415e:piwik
 SAMPLEAUTH_GH_TUPLE=		mantisbt-plugins:SampleAuth:34856715f49a5c273f33e094c759c0e0b52b3912:sampleauth/plugins/SampleAuth
 SI_USE=				PHP=curl
-SI_GH_TUPLE=			mantisbt-plugins:source-integration:v2.6.0:si
+SI_GH_TUPLE=			mantisbt-plugins:source-integration:v2.9.3:si
 SLACK_GH_TUPLE=			mantisbt-plugins:Slack:v1.0.3:slack
-SNIPPETS_GH_TUPLE=		mantisbt-plugins:Snippets:v2.4.1:snippets/plugins/Snippets
+SNIPPETS_GH_TUPLE=		mantisbt-plugins:Snippets:v2.6.0:snippets/plugins/Snippets
 TASKODROME_GH_TUPLE=		mantisbt-plugins:Taskodrome:69577a62e7db1c50945b513616ca15db97eeb67f:taskodrome
 TIMETRACKING_GH_TUPLE=		mantisbt-plugins:timetracking:3a560673d85e17651fc1994f5e09e2ae9df62336:timetracking
 

@@ -1,3 +1,81 @@
+  <vuln vid="f11abf7f-f5ff-11f1-8034-a7c6f840ae18">
+    <topic>pypdf -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>py311-pypdf</name>
+	<name>py312-pypdf</name>
+	<name>py313-pypdf</name>
+	<name>py313t-pypdf</name>
+	<name>py314-pypdf</name>
+	<name>py314t-pypdf</name>
+	<name>py315-pypdf</name>
+	<range><lt>7.3.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The pypdf developers report:</p>
+	<blockquote cite="https://github.com/py-pdf/pypdf/security">
+	  <p>Fixed in 7.0.0:</p>
+	  <ul>
+	    <li>Possible large memory usage when parsing cross-reference streams with identical offsets (GHSA-59jv-x5x2-gg4c)</li>
+	    <li>Possible large memory usage for XFA forms (GHSA-cmpx-464x-82c3)</li>
+	    <li>Possible large memory usage when performing image operations (GHSA-g7p9-v9rc-c6rj)</li>
+	    <li>File identifier allows placeholder recovery for encrypted templated documents (GHSA-mwj3-fpmc-hjcv)</li>
+	    <li>Possible large memory usage for some image formats (GHSA-rfv5-695j-j993)</li>
+	  </ul>
+	  <p>Fixed in 7.0.1:</p>
+	  <ul>
+	    <li>Possible large memory usage for some image formats (Follow-up) (GHSA-fhff-j4m8-439h)</li>
+	  </ul>
+	  <p>Fixed in 7.1.1:</p>
+	  <ul>
+	    <li>Possible large memory usage for cross-reference streams (GHSA-5chg-c4f3-fw2p)</li>
+	    <li>Possible large memory usage for inline image fallback (GHSA-7f8r-xhw3-553h)</li>
+	    <li>Possible large memory usage for ASCIIHexDecode filter (GHSA-cqpq-3wwr-f5p2)</li>
+	    <li>Possible large memory usage for page labels with a prefix (GHSA-j9r2-rv26-5qv2)</li>
+	    <li>Possible ignored entry limit for cross-reference streams (GHSA-p3v2-r3fx-qpm6)</li>
+	  </ul>
+	  <p>Fixed in 7.2.0:</p>
+	  <ul>
+	    <li>Possible large memory usage for embedded files (GHSA-8228-3pmm-p2wh)</li>
+	    <li>Possible large memory usage for /Indexed color space lookup tables (GHSA-q8xc-gmv4-62h9)</li>
+	    <li>Possible large memory usage for cmaps (GHSA-vxwm-8m4v-3m2w)</li>
+	  </ul>
+	  <p>Fixed in 7.3.1:</p>
+	  <ul>
+	    <li>Possible large memory usage for outlines in writer (GHSA-cqgj-xrgp-fjxw)</li>
+	    <li>Possible large memory usage for cmaps (GHSA-q6rc-4jr6-xr5p)</li>
+	    <li>Possible large memory usage for named destinations (GHSA-qhwx-25gm-r8w7)</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-59jv-x5x2-gg4c</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-cmpx-464x-82c3</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-g7p9-v9rc-c6rj</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-mwj3-fpmc-hjcv</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-rfv5-695j-j993</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-fhff-j4m8-439h</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-5chg-c4f3-fw2p</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-7f8r-xhw3-553h</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-cqpq-3wwr-f5p2</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-j9r2-rv26-5qv2</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-p3v2-r3fx-qpm6</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-8228-3pmm-p2wh</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-q8xc-gmv4-62h9</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-vxwm-8m4v-3m2w</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-cqgj-xrgp-fjxw</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-q6rc-4jr6-xr5p</url>
+      <url>https://github.com/py-pdf/pypdf/security/advisories/GHSA-qhwx-25gm-r8w7</url>
+    </references>
+    <dates>
+      <discovery>2026-11-06</discovery>
+      <entry>2026-12-12</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
     <topic>nginx -- multiple vulnerabilities</topic>
     <affects>

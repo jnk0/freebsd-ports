@@ -1,6 +1,6 @@
 PORTNAME=	dolibarr21
 DISTVERSION=	21.0.4
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www finance
 
 MAINTAINER=	acm@FreeBSD.org
@@ -8,6 +8,9 @@ COMMENT=	Modern software package to manage your company or foundation
 WWW=		https://www.dolibarr.org/
 
 LICENSE=	GPLv3
+
+DEPRECATED=	Unsupported upstream and affected by unfixed vulnerabilities, migrate to www/dolibarr or www/dolibarr23
+EXPIRATION_DATE=2027-01-31
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	${PORTNAME:S/d/D/:S/21//}

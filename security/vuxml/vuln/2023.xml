@@ -9857,7 +9857,12 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
 	<name>py39-setuptools</name>
 	<name>py310-setuptools</name>
 	<name>py311-setuptools</name>
+	<name>py312-setuptools</name>
+	<name>py313-setuptools</name>
+	<name>py313t-setuptools</name>
+	<name>py314-setuptools</name>
 	<range><lt>63.1.0_1</lt></range>
+	<range><ge>63.1.0_3</ge><lt>63.1.0_5</lt></range>
       </package>
       <package>
 	<name>py37-setuptools58</name>
@@ -9889,7 +9894,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2022-12-23</discovery>
       <entry>2023-04-09</entry>
-      <modified>2026-10-31</modified>
+      <modified>2026-12-12</modified>
     </dates>
   </vuln>
 

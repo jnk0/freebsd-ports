@@ -1,3 +1,52 @@
+  <vuln vid="f0bdb564-f608-11f1-9ba3-99a241c184f5">
+    <topic>py-setuptools -- remote code execution via download functions in package_index</topic>
+    <affects>
+    <package>
+	<name>py27-setuptools44</name>
+	<name>py310-setuptools58</name>
+	<name>py311-setuptools58</name>
+	<name>py312-setuptools58</name>
+	<name>py313-setuptools58</name>
+	<name>py313t-setuptools58</name>
+	<name>py314-setuptools58</name>
+	<range><lt>70.0.0</lt></range>
+    </package>
+    <package>
+	<name>py310-setuptools</name>
+	<name>py311-setuptools</name>
+	<name>py312-setuptools</name>
+	<name>py313-setuptools</name>
+	<name>py313t-setuptools</name>
+	<name>py314-setuptools</name>
+	<range><lt>63.1.0_5</lt></range>
+	<range><ge>63.2.0</ge><lt>70.0.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The setuptools developers report:</p>
+	<blockquote cite="https://github.com/advisories/GHSA-cx63-2mw6-8hw5">
+	  <p>A vulnerability in the `package_index` module of pypa/setuptools
+	  versions up to 69.1.1 allows for remote code execution via its
+	  download functions. These functions, which are used to download
+	  packages from URLs provided by users or retrieved from package
+	  index servers, are susceptible to code injection. If these
+	  functions are exposed to user-controlled inputs, such as package
+	  URLs, they can execute arbitrary commands on the system. The issue
+	  is fixed in version 70.0.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2024-6345</cvename>
+      <url>https://github.com/advisories/GHSA-cx63-2mw6-8hw5</url>
+    </references>
+    <dates>
+      <discovery>2024-07-15</discovery>
+      <entry>2026-12-12</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
     <topic>nginx -- multiple vulnerabilities</topic>
     <affects>
@@ -33427,13 +33476,17 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
 	<name>py313-setuptools58</name>
 	<name>py313t-setuptools58</name>
 	<name>py314-setuptools58</name>
+	<range><lt>78.1.1</lt></range>
+    </package>
+    <package>
 	<name>py310-setuptools</name>
 	<name>py311-setuptools</name>
 	<name>py312-setuptools</name>
 	<name>py313-setuptools</name>
 	<name>py313t-setuptools</name>
 	<name>py314-setuptools</name>
-	<range><lt>78.1.1</lt></range>
+	<range><lt>63.1.0_5</lt></range>
+	<range><ge>63.2.0</ge><lt>78.1.1</lt></range>
     </package>
     </affects>
     <description>
@@ -33457,6 +33510,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2025-05-17</discovery>
       <entry>2026-05-14</entry>
+      <modified>2026-12-12</modified>
     </dates>
   </vuln>
 

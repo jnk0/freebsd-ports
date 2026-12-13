@@ -1,1 +1,10 @@
-Program to test MTA configurations.
+Swaks (Swiss Army Knife for SMTP) is a featureful, flexible, scriptable,
+transaction-oriented SMTP test tool. It supports:
+
+- SMTP extensions including TLS, authentication, pipelining, PROXY,
+  PRDR and XCLIENT
+- the SMTP, ESMTP and LMTP protocols
+- transports over internet-domain sockets (IPv4 and IPv6), UNIX-domain
+  sockets and pipes to spawned processes
+- completely scriptable configuration, with options taken from
+  environment variables, configuration files and the command line

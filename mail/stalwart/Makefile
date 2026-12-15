@@ -1,6 +1,7 @@
 PORTNAME=	stalwart
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.0
+PORTREVISION=	1
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
@@ -102,7 +103,6 @@ post-patch-ENTERPRISE-off:
 post-install:
 	@${MKDIR} ${STAGEDIR}${ETCDIR}
 	@${MKDIR} ${STAGEDIR}/var/db/stalwart
-	@${MKDIR} ${STAGEDIR}/var/db/stalwart/data
 	@${MKDIR} ${STAGEDIR}/var/log/stalwart
 
 .include <bsd.port.mk>

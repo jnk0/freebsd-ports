@@ -15,7 +15,7 @@ load_rc_config stalwart
 : ${stalwart_user:="%%USERS%%"}
 : ${stalwart_group:="%%GROUPS%%"}
 : ${stalwart_config:="%%ETCDIR%%/config.json"}
-: ${stalwart_log:="/var/log/stalwart.log"}
+: ${stalwart_log:="/var/log/stalwart/stalwart.log"}
 
 pidfile="/var/run/stalwart/server.pid"
 procname="%%LOCALBASE%%/bin/stalwart"

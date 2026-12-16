@@ -1,5 +1,5 @@
 PORTNAME=	bulwark
-DISTVERSION=	1.22.2
+DISTVERSION=	1.23.0
 CATEGORIES=	mail www
 MASTER_SITES=	https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-${_ESBUILD_VER}.tgz?dummy=/:esbuild
 DISTFILES=	esbuild-freebsd-arm64-${_ESBUILD_VER}.tgz:esbuild
@@ -46,7 +46,7 @@ BUILD_DEPENDS_aarch64=	tailwindcss:www/tailwindcss4
 _ESBUILD_VER=	0.28.2
 
 # Commit of the release tag, shown in the About screen
-BULWARK_COMMIT=	334051f
+BULWARK_COMMIT=	9a0972f
 
 MAKE_ENV=	BULWARK_BUILD_SEED=${DISTVERSION} \
 		GIT_COMMIT=${BULWARK_COMMIT} \
@@ -75,7 +75,7 @@ _TW_MODULES=	${LOCALBASE}/lib/node_modules/@tailwindcss/cli/node_modules
 # default does not work on .for variables)
 _DATA_DIRS=	${BULWARK_CACHEDIR}:750 ${BULWARK_DBDIR}:750 \
 		${BULWARK_DBDIR}/admin:750 ${BULWARK_DBDIR}/admin-state:750 \
-		${BULWARK_DBDIR}/plugin-secrets:700 \
+		${BULWARK_DBDIR}/license:750 ${BULWARK_DBDIR}/plugin-secrets:700 \
 		${BULWARK_DBDIR}/settings:750 ${BULWARK_DBDIR}/telemetry:750 \
 		${BULWARK_DBDIR}/version-check:750
 

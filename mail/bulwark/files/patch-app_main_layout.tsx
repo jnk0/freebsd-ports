@@ -1,4 +1,4 @@
---- app/(main)/layout.tsx.orig	2026-12-02 19:55:20 UTC
+--- app/(main)/layout.tsx.orig	2026-12-16 05:20:36 UTC
 +++ app/(main)/layout.tsx
 @@ -1,6 +1,12 @@
  import type { Metadata, Viewport } from "next";
@@ -14,7 +14,7 @@
  import { headers } from "next/headers";
  import { getLocale, getTranslations } from "next-intl/server";
  import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
-@@ -44,26 +50,11 @@ async function resolveRequestLocale(): P
+@@ -45,26 +51,11 @@ async function resolveRequestLocale(): P
    return seg ?? (await getLocale());
  }
  

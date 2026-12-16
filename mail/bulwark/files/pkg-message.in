@@ -34,16 +34,35 @@ of that Stalwart server reach the admin dashboard after signing in; the
 admin password (from the wizard or ADMIN_PASSWORD) is used at
 /admin/login.
 
-Data (admin configuration, settings sync, plugin secrets) is kept in
-%%DBDIR%%, the Next.js cache in %%CACHEDIR%%. On first
-start, Bulwark generates the key that signs the login sessions and keeps
-it in %%DBDIR%%/admin-state/.session-secret, so that users stay
+Data (admin configuration, settings sync, plugin secrets, support
+licence) is kept in %%DBDIR%%, the Next.js cache in
+%%CACHEDIR%%. On first start, Bulwark generates the key that signs
+the login sessions and keeps it in
+%%DBDIR%%/admin-state/.session-secret, so that users stay
 signed in across restarts. Keep this file secret and include it in
 backups, or set SESSION_SECRET in bulwark.env instead.
 
 Bulwark checks for new releases and shows a notice. Updates come with
 the package; to turn the check off, set BULWARK_UPDATE_CHECK=off in
 %%ETCDIR%%/bulwark.env.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.23.0"
+  message: <<EOM
+Bulwark 1.23.0 needs Stalwart 1.0.3 or newer (mail/stalwart).
+Stalwart 0.16 (mail/stalwart016) is no longer supported: signing in to
+it fails with "Bulwark needs Stalwart 1.0.3 or later". Upgrade the mail
+server first; mail/stalwart-migrate migrates a 0.16 installation.
+
+Further changes that may need attention:
+
+- LOGIN_SHOW_VERSION is gone: the login page never shows the version.
+  A value still set in %%ETCDIR%%/bulwark.env is ignored.
+- Installed plugins are signed once at the first start of this version,
+  with a new post-quantum key kept in %%DBDIR%%/admin. With several
+  instances, see PLUGIN_SIGNING_PQ_KEY_FILE in bulwark.env.sample.
+- A support licence, if installed, is kept in %%DBDIR%%/license.
 EOM
 }
 ]

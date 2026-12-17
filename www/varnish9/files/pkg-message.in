@@ -1,24 +1,39 @@
 [
 { type: install
   message: <<EOM
-QUICK-START GUIDE
+Varnish listens on port 80 and forwards requests to a backend on
+localhost:8080 by default. To put it in front of your web server:
 
-It's two in the morning and someone posted a link to your website on Hacker
-News.  Don't panic, it takes only a minute to set up Varnish in front of your
-web server:
+1) Let the web server listen on localhost:8080
+2) # sysrc varnishd_enable=YES
+3) # service varnishd start
 
-1) Install Varnish
-2) Reconfigure your web server to listen on localhost:8080
-3) sysrc varnishd_enable=YES
-4) service varnishd start
+For your own caching policy, write a VCL file (see example.vcl in
+%%DOCSDIR%% with the DOCS option) and set
+
+  # sysrc varnishd_config=%%PREFIX%%/etc/varnish/default.vcl
+
+"service varnishd configtest" checks it and "service varnishd reload"
+loads it without a restart.
+
+The cache is a 100 MB file in /tmp by default. For more, or to keep
+it in memory, set varnishd_storage, e.g.:
+
+  # sysrc varnishd_storage=malloc,1G
+
+varnishd itself writes no access log. To get one, enable varnishncsa
+(NCSA format, /var/log/varnishncsa.log) or varnishlog
+(/var/log/varnish.log):
+
+  # sysrc varnishncsa_enable=YES && service varnishncsa start
 
 To terminate TLS in varnishd, write a TLS configuration file, see
 https://www.varnish.org/docs/tutorials/tls/, and set
 
   # sysrc varnishd_tls_config=%%PREFIX%%/etc/varnish/tls.cfg
 
-"service varnishd reload" rereads the certificates, e.g. after they
-were renewed.
+"service varnishd reload" also rereads the certificates, e.g. after
+they were renewed.
 
 TLS connections to backends are set up in VCL with the .ssl attributes
 of a backend, see vcl-backend(7).

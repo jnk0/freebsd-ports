@@ -13,7 +13,6 @@ that keeps the old name. On top of Vinyl Cache it adds:
   certificates that can be changed at run time
 - TLS connections to backends, configured in VCL
 - structured JSON logs with varnishlog-json
-- long-term support releases
 
 Programs, libraries and VMOD interfaces keep their Varnish names
 (varnishd, libvarnishapi). If you do not need the features above,

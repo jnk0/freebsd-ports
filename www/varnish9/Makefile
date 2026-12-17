@@ -1,5 +1,5 @@
 PORTNAME=	varnish
-DISTVERSION=	9.1.0
+DISTVERSION=	9.1.1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/varnish/varnish/releases/download/varnish-${DISTVERSION}/
 PKGNAMESUFFIX=	9

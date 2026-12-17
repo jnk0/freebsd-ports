@@ -43,4 +43,7 @@ GROUPS=		varnish
 
 OPTIONS_DEFINE=	DOCS
 
+post-install:
+	${MKDIR} ${STAGEDIR}${ETCDIR}
+
 .include <bsd.port.mk>

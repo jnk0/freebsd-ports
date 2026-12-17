@@ -162,4 +162,5 @@ share/man/man7/vtc.7.gz
 %%DATADIR%%/vcl/devicedetect.vcl
 %%DATADIR%%/vmodtool.py
 %%DATADIR%%/vsctool.py
+@dir %%ETCDIR%%
 @dir varnish

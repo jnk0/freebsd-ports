@@ -75,7 +75,7 @@ pidfile="${varnishd_pidfile}"
 configtest_cmd="varnishd_checkconfig"
 reload_cmd="varnishd_reload"
 restart_precmd="varnishd_checkconfig"
-start_precmd="varnishd_precmd"
+start_precmd="varnishd_checkconfig"
 extra_commands="status reload configtest"
 
 _varnishd_listen_flags=""
@@ -100,15 +100,21 @@ fi
 
 varnishd_checkconfig()
 {
+	local _out
+
+	if [ -n "${varnishd_tls_config}" -a ! -r "${varnishd_tls_config}" ]; then
+		err 1 "${name}: cannot read TLS configuration ${varnishd_tls_config}"
+	fi
 	if [ -z "${varnishd_config}" ]; then
 		echo "${name}: nothing to check, no configuration file defined, builtin VCL used"
+		return 0
+	fi
+	echo "Performing sanity check on ${name} configuration:"
+	if _out=$(eval ${command} -s ${varnishd_storage} ${_varnishd_check_flags} -C -f "${varnishd_config}" 2>&1 >/dev/null); then
+		echo "${name}: the configuration file ${varnishd_config} syntax is ok"
 	else
-		echo "Performing sanity check on ${name} configuration:"
-		if eval ${command} -s ${varnishd_storage} ${_varnishd_check_flags} -C -f "${varnishd_config}" 2> /dev/null ; then
-			echo "${name}: the configuration file ${varnishd_config} syntax is ok"
-		else
-			err 1 "${name}: the configuration file ${varnishd_config} syntax is NOT ok"
-		fi
+		echo "${_out}" >&2
+		err 1 "${name}: the configuration file ${varnishd_config} syntax is NOT ok"
 	fi
 }
 
@@ -156,15 +162,6 @@ varnishd_reload()
 	fi
 
 	return 0
-}
-
-varnishd_precmd()
-{
-	if [ -n "${varnishd_tls_config}" -a ! -r "${varnishd_tls_config}" ]; then
-		err 1 "${name}: cannot read TLS configuration ${varnishd_tls_config}"
-	fi
-	# Check config before starting
-	varnishd_checkconfig
 }
 
 run_rc_command "$1"

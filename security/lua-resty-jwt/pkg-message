@@ -1,0 +1,23 @@
+[
+{ type: upgrade
+  maximum_version: "0.4.0"
+  message: <<EOM
+lua-resty-jwt 0.4.0 is a security release with breaking changes.
+Among others:
+
+- algorithms are bound to key types, and HMAC secrets that contain PEM
+  or DER key material are rejected
+- set_alg_whitelist also applies to JWE, and both alg and enc must be
+  listed
+- compact tokens are parsed strictly, and tokens with a crit header
+  are rejected unless the extensions are whitelisted
+- AES-GCM JWE always uses 16-byte tags; tokens from 0.3.x with shorter
+  tags no longer decrypt
+- ECDH-ES+A*KW follows RFC 7518; tokens from 0.3.x need
+  jwt:set_legacy_ecdh_kw_kdf(true)
+
+Read "Upgrading from 0.3.x" in CHANGELOG.md before upgrading:
+https://github.com/cdbattags/lua-resty-jwt/blob/v0.4.0/CHANGELOG.md
+EOM
+}
+]

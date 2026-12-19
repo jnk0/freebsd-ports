@@ -1,1 +1,3 @@
-JWT for OpenResty / ngx_lua
+lua-resty-jwt is a JSON Web Token (JWT) library for OpenResty / ngx_lua.
+It creates and verifies signed (JWS) and encrypted (JWE) tokens and
+validates their claims.

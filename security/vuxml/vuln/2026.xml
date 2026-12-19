@@ -1,3 +1,47 @@
+  <vuln vid="7d472b93-fb8b-11f1-8e9f-61aea98f1873">
+    <topic>lua-resty-openidc -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>lua-resty-openidc</name>
+	<range><lt>1.9.5</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The lua-resty-openidc changelog reports:</p>
+	<blockquote cite="https://github.com/zmartzone/lua-resty-openidc/blob/v1.9.5/ChangeLog">
+	  <ul>
+	    <li>do not use the shared JWT verification cache for bearer
+	      JWT validation calls that pass additional claim validators,
+	      preventing a token accepted by one validator set from
+	      bypassing a stricter validator set on cache hit.</li>
+	    <li>scope DPoP nonces to the current request (via ngx.ctx)
+	      instead of mutating the shared opts table, preventing one
+	      session's DPoP nonce from leaking into another request</li>
+	    <li>reject unsupported ID Token audience claim types instead
+	      of accepting them without comparing the audience against
+	      client_id</li>
+	    <li>open the session instead of starting it on the logout
+	      path, so a rolling refresh no longer rotates the session ID
+	      before logout revokes it and the cookie presented at logout
+	      is revoked</li>
+	    <li>validate the login return URL before saving and
+	      redirecting</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/zmartzone/lua-resty-openidc/blob/v1.9.5/ChangeLog</url>
+      <url>https://github.com/zmartzone/lua-resty-openidc/releases/tag/v1.9.0</url>
+      <url>https://github.com/zmartzone/lua-resty-openidc/releases/tag/v1.9.5</url>
+    </references>
+    <dates>
+      <discovery>2026-07-01</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="4723f590-fb8b-11f1-a51e-317c2e206bff">
     <topic>lua-resty-jwt -- multiple vulnerabilities</topic>
     <affects>

@@ -19,7 +19,7 @@ RUN_DEPENDS=	lua-resty-lrucache>=0.09:www/lua-resty-lrucache \
 USE_GITHUB=	yes
 GH_ACCOUNT=	bungle
 
-CONFLICTS_INSTALL=	lua-resty-session-3*
+CONFLICTS_INSTALL=	lua-resty-session3
 
 DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
 NO_ARCH=	yes

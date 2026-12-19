@@ -1,7 +1,6 @@
 PORTNAME=	lua-resty-openidc
-PORTREVISION=	1
 DISTVERSIONPREFIX=v
-DISTVERSION=	1.7.6
+DISTVERSION=	1.9.5
 CATEGORIES=	security
 
 MAINTAINER=	ports@FreeBSD.org
@@ -14,12 +13,14 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 RUN_DEPENDS=	luajit-openresty>=2.1:lang/luajit-openresty \
 		lua51-cjson>0:devel/lua-cjson@lua51 \
 		${LUA_MODSHAREDIR}/resty/http.lua:www/lua-resty-http \
-		${LUA_MODSHAREDIR}/resty/session.lua:www/lua-resty-session3 \
-		${LUA_MODSHAREDIR}/resty/jwt.lua:security/lua-resty-jwt \
+		${LUA_MODSHAREDIR}/resty/openssl.lua:security/lua-resty-openssl \
+		lua-resty-jwt>=0.4.0:security/lua-resty-jwt \
+		lua-resty-session>=4.5.1:www/lua-resty-session
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	zmartzone
 
+DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
 NO_ARCH=	yes
 NO_BUILD=	yes
 
@@ -29,8 +30,6 @@ PLIST_FILES+=	${LUA_MODSHAREDIR}/resty/openidc.lua
 
 PORTDOCS=	README.md
 
-DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
-
 OPTIONS_DEFINE=	DOCS
 
 do-install:
@@ -39,6 +38,6 @@ do-install:
 
 do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	@${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
+	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>

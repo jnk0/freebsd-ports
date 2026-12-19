@@ -1,0 +1,21 @@
+[
+{ type: upgrade
+  maximum_version: "1.9.5"
+  message: <<EOM
+lua-resty-openidc now uses lua-resty-session 4 instead of 3. Session
+settings are no longer read from the $session_* nginx variables; pass
+them as the session_opts table to authenticate() instead, see:
+https://github.com/bungle/lua-resty-session#configuration
+
+Existing sessions become invalid, so users have to log in again.
+
+To coordinate concurrent token refreshes, declare the cache
+  lua_shared_dict refresh 1m;
+in nginx.conf; without it a warning is logged and refreshes are not
+coordinated.
+
+lua-resty-jwt 0.4.0, which this version requires, is stricter about
+keys and algorithms; see its pkg-message.
+EOM
+}
+]

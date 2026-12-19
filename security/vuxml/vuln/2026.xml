@@ -1,3 +1,58 @@
+  <vuln vid="4723f590-fb8b-11f1-a51e-317c2e206bff">
+    <topic>lua-resty-jwt -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>lua-resty-jwt</name>
+	<range><lt>0.4.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>cve.org reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2024-33531">
+	  <p>cdbattags lua-resty-jwt 0.2.3 allows attackers to bypass all
+	    JWT-parsing signature checks by crafting a JWT with an enc
+	    header with the value A256GCM.</p>
+	</blockquote>
+	<p>The lua-resty-jwt 0.4.0 changelog reports:</p>
+	<blockquote cite="https://github.com/cdbattags/lua-resty-jwt/blob/v0.4.0/CHANGELOG.md">
+	  <ul>
+	    <li>Critical: forged JWE accepted when a public key is used as
+	      the PBES2 password.</li>
+	    <li>Algorithm confusion: an RSA/EC public key was accepted as
+	      the HMAC secret with no whitelist set.</li>
+	    <li>JWE AES-GCM tag length was not enforced, allowing forgery
+	      with truncated tags.</li>
+	    <li>Remote nginx worker crash when an ES*-signed token was
+	      verified with an RSA key, or when an x5c token was verified
+	      with an unloadable trusted-certs file.</li>
+	    <li>AES-CBC-HMAC JWE was decrypted before its tag was checked,
+	      and claims were validated before authentication.</li>
+	    <li>Unbounded PBES2 iteration count, and the alg whitelist was
+	      not applied to JWE.</li>
+	    <li>Token malleability: non-canonical compact serializations
+	      verified as the original token.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2024-33531</cvename>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-9r96-mgg4-2jf3</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-85rg-93pf-mg8c</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-wm36-g7wp-x24w</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-gvf3-mm6g-94wp</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-8g6x-8538-rvj8</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-4jwm-wqj5-pr89</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-c526-qc23-r353</url>
+      <url>https://github.com/cdbattags/lua-resty-jwt/security/advisories/GHSA-v6j5-wh7j-2ggg</url>
+    </references>
+    <dates>
+      <discovery>2024-04-24</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="94a94cc4-fad1-11f1-abde-8447094a420f">
     <topic>mod_php82 -- Multiple vulnerabilities</topic>
     <affects>
